@@ -26,11 +26,32 @@ export default function LoginPage() {
     };
 
     return (
-        <div className="flex flex-col items-center justify-center h-screen">
-            <h1 className="text-2xl font-bold">Login</h1>
-            <input type="text" placeholder="Username" value={username} onChange={(e) => setUsername(e.target.value)} />
-            <input type="password" placeholder="Password" value={password} onChange={(e) => setPassword(e.target.value)} />
-            <button onClick={login}>Login</button>
+        <div className="flex flex-col items-center justify-center min-h-screen px-4">
+            <div className="tech-border-clip w-full max-w-md flex flex-col gap-5">
+                <h1 className="text-2xl font-bold" style={{ fontFamily: "var(--font-syne), var(--font-geist-sans), sans-serif" }}>
+                    Logga in
+                </h1>
+                <input
+                    type="text"
+                    placeholder="Användarnamn"
+                    value={username}
+                    onChange={(e) => setUsername(e.target.value)}
+                    className="w-full rounded-md border border-[var(--border)] bg-white/5 px-4 py-3 text-[var(--foreground)] placeholder:text-[var(--muted)] focus:border-[var(--accent)] focus:outline-none focus:ring-1 focus:ring-[var(--accent)]"
+                />
+                <input
+                    type="password"
+                    placeholder="Lösenord"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    className="w-full rounded-md border border-[var(--border)] bg-white/5 px-4 py-3 text-[var(--foreground)] placeholder:text-[var(--muted)] focus:border-[var(--accent)] focus:outline-none focus:ring-1 focus:ring-[var(--accent)]"
+                />
+                <button
+                    onClick={login}
+                    className="mt-1 rounded-full bg-[var(--accent)] py-3 px-6 font-medium text-[var(--background)] transition-colors hover:bg-[var(--accent-hover)]"
+                >
+                    Logga in
+                </button>
+            </div>
         </div>
     );
 }
